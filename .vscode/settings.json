@@ -1,0 +1,19 @@
+{
+    "claudeCodeChat.permissions.yoloMode": false,
+    "sqltools.connections": [
+        {
+            "mysqlOptions": {
+                "authProtocol": "default",
+                "enableSsl": "Disabled"
+            },
+            "previewLimit": 50,
+            "server": "localhost",
+            "port": 3306,
+            "driver": "MySQL",
+            "name": "Cadastro.sql",
+            "database": "sistema_login",
+            "username": "root",
+            "password": "123456"
+        }
+    ]
+}

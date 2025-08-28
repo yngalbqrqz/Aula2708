@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pão De Mel</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(120deg, #ffd900, #ce9700);
+            color: #333;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+
+        .container {
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            animation: fadeIn 1.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            font-family: 'Pacifico', cursive;
+            font-size: 2.5rem;
+            color: #ff9800;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            margin-bottom: 20px;
+            animation: bounce 2s infinite;
+        }
+
+              @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .tabs {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 20px;
+        }
+
+        .tabs button {
+            background: #ffd900;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            width: 100px; 
+            text-align: center;
+          
+        }
+
+        .tabs button.active {
+            background: #ce9700;
+            color: #fff;
+        }
+
+        .tabs button:hover {
+            background: #ffcc33;
+        }
+
+        .form {
+            display: none;
+            animation: slideIn 0.5s ease-in-out;
+        }
+
+        .form.active {
+            display: block;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        label {
+            font-weight: bold;
+            text-align: left;
+            display: block;
+        }
+
+        input {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 14px;
+            width: 100%;
+            transition: box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+        input:focus {
+            border-color: #cfdf45;
+            outline: none;
+            box-shadow: 0 0 8px hsla(78, 86%, 51%, 0.5);
+        }
+
+        button {
+            background: #4caf50;
+            color: #fff;
+            border: none;
+            padding: 10px;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s ease, transform 0.2s ease;
+        }
+
+        button:hover {
+            background: #45a049;
+            transform: scale(1.05);
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Pão De Mel🐝</h1>
+        <div class="tabs">
+            <button class="tab-button active" onclick="showForm('login')">Login</button>
+            <button class="tab-button" onclick="showForm('cadastro')">Cadastro</button>
+        </div>
+
+        <!-- Formulário de Login -->
+        <div id="login" class="form active">
+            <form action="login.html" method="post">
+                <label for="loginUsuario">Usuário:</label>
+                <input type="text" id="loginUsuario" name="usuario" placeholder="Digite seu usuário" required>
+
+                <label for="loginSenha">Senha:</label>
+                <input type="password" id="loginSenha" name="senha" placeholder="Digite sua senha" required>
+
+                <button type="submit">Entrar</button>
+            </form>
+        </div>
+
+        <!-- Formulário de Cadastro -->
+        <div id="cadastro" class="form">
+            <form action="cadastro.html" method="post">
+                <label for="cadastroNome">Nome:</label>
+                <input type="text" id="cadastroNome" name="nome" placeholder="Digite seu nome" required>
+
+                <label for="cadastroEmail">Email:</label>
+                <input type="email" id="cadastroEmail" name="email" placeholder="Digite seu email" required>
+
+                <label for="cadastroSenha">Senha:</label>
+                <input type="password" id="cadastroSenha" name="senha" placeholder="Crie uma senha" required>
+
+                <button type="submit">Cadastrar</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Função para alternar entre os formulários de login e cadastro
+        function showForm(formId) {
+            const forms = document.querySelectorAll('.form');
+            const buttons = document.querySelectorAll('.tab-button');
+
+            // Esconde todos os formulários e remove a classe ativa dos botões
+            forms.forEach(form => form.classList.remove('active'));
+            buttons.forEach(button => button.classList.remove('active'));
+
+            // Mostra o formulário selecionado e ativa o botão correspondente
+            document.getElementById(formId).classList.add('active');
+            document.querySelector(`button[onclick="showForm('${formId}')"]`).classList.add('active');
+        }
+    </script>
+</body>
+
+</html>
